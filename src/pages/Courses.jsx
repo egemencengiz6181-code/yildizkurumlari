@@ -5,22 +5,28 @@ import { Arrow, ArrowUpRight, Check, Instagram, Mail, Phone, Pin } from '../comp
 import { Accordion, Faq, ProgramTabs, Stories } from '../components/Detail'
 import { COACHING, COURSE_CONTENT, GUIDANCE } from '../data/courseContent'
 import { COURSE_FAQ } from '../data/courseFaq'
-import { CourseIndex, EnrollSection, Journey, Method, SectionHead, Testimonials } from '../components/Sections'
-import { COURSES } from '../data/site'
+import { BRANCH_CATALOG, BRANCH_NOTE, COURSE_WEEK, EDU_APPROACH, KURS_ABOUT, PARENT_FAQ } from '../data/catalogContent'
+import {
+  CourseLife,
+  CourseWeek,
+  EnrollSection,
+  Journey,
+  LevelPrograms,
+  Method,
+  Notes,
+  SectionHead,
+  Testimonials,
+  TrialClub,
+} from '../components/Sections'
+import { COURSE_IMG, COURSES } from '../data/site'
 
-export const COURSE_IMG = {
-  tarabya: '/img/kurs/etut-salonu.jpg',
-  sirinevler: '/img/kurs/sirinevler-bina.jpg',
-  sefakoy: '/img/kurs/bireysel.jpg',
-  halkali: '/img/kurs/sinif.jpg',
-  mimaroba: '/img/kurs/lise-sinif.jpg',
-}
+export { COURSE_IMG }
 
 export function Courses() {
   return (
     <>
       <PageHero
-        eyebrow="Yıldız Kurs"
+        eyebrow="Tarabya Yıldız Kurs"
         title={<>Disiplin, <em>nesilden nesile.</em></>}
         lead="Tarabya, Şirinevler, Sefaköy, Halkalı ve Mimaroba’da; LGS ve YKS’ye hazırlıkta nesiller yetiştiren sınav disiplini; Yıldız Eğitim Kurumları güvencesiyle."
         image="/img/kurs/etut-salonu.jpg"
@@ -28,15 +34,28 @@ export function Courses() {
         <Logo stacked kind="kurs" className="phero__brand" />
       </PageHero>
 
+      {/* Katalog: Hakkımızda */}
       <section className="section">
-        <div className="container">
-          <SectionHead eyebrow="5 Şube" title={<>Size en yakın <em>Yıldız.</em></>} />
-          <CourseIndex />
+        <div className="container split-intro">
+          <SectionHead
+            eyebrow="Tarabya Yıldız Kurs · Hakkımızda"
+            title={<>Öğretmenlikten gelen <em>birikim.</em></>}
+            lead="Yarım asırlık eğitim birikimimizi İstanbul’daki beş kurs şubemizde sürdürüyoruz."
+          />
+          <Notes items={KURS_ABOUT} cols={2} />
         </div>
       </section>
 
-      <section className="section section--paper">
+      {/* Şubeler */}
+      <section className="section section--paper" id="subeler">
         <div className="container">
+          <div className="split-head">
+            <SectionHead
+              eyebrow="İstanbul’da Beş Şube"
+              title={<>Size en yakın <em>Yıldız.</em></>}
+              lead="Öğrencinizin sınıf düzeyine göre program sunan şubeyi aşağıdan seçebilirsiniz."
+            />
+          </div>
           <div className="ccards">
             {COURSES.map((c, i) => (
               <Link to={`/kurslar/${c.slug}`} className="ccard" key={c.slug} data-reveal style={{ '--d': `${(i % 3) * 100}ms` }}>
@@ -45,15 +64,70 @@ export function Courses() {
                   <span className="ccard__focus">{c.focus}</span>
                 </div>
                 <div className="ccard__body">
-                  <span className="ccard__county">{c.county}</span>
-                  <h3>{c.name}</h3>
+                  <span className="ccard__county">{String(i + 1).padStart(2, '0')} · {c.county}</span>
+                  <h3>{c.district}</h3>
                   <p>{c.blurb}</p>
-                  <span className="ccard__grades">{c.grades}</span>
-                  <span className="ccard__go">Kursa git <ArrowUpRight /></span>
+                  <span className="ccard__grades">{BRANCH_CATALOG[c.slug]?.scope || c.grades}</span>
+                  <span className="ccard__go">Şubeyi inceleyin <Arrow /></span>
                 </div>
               </Link>
             ))}
           </div>
+          <p className="branch-note" data-reveal><StarMark size={12} /> {BRANCH_NOTE}</p>
+        </div>
+      </section>
+
+      {/* Katalog: Yeni nesil eğitim anlayışımız */}
+      <section className="section section--ink">
+        <div className="container split-intro">
+          <SectionHead
+            light
+            eyebrow="Yeni Nesil Eğitim Anlayışımız"
+            title={<>“Bunu nereden <em>anladın?”</em></>}
+            lead="Doğru cevabın ötesine geçer, öğrencinin nasıl düşündüğünü duyarız."
+          />
+          <Notes items={EDU_APPROACH} cols={2} light />
+        </div>
+      </section>
+
+      {/* Katalog: Kademeler */}
+      <section className="section" id="programlar">
+        <div className="container">
+          <SectionHead
+            eyebrow="Programlar"
+            title={<>İlkokuldan mezuna, <em>her kademeye.</em></>}
+            lead="Kademenizi seçin; o yaşta neye öncelik verdiğimizi ve sınıfta nasıl çalıştığımızı görün."
+          />
+          <LevelPrograms />
+        </div>
+      </section>
+
+      {/* Katalog: Kurs yaşamı */}
+      <section className="section section--paper" id="kurs-yasami">
+        <div className="container">
+          <SectionHead
+            eyebrow="Kurs Yaşamı · Kursta Bir Hafta"
+            title={<>Ders, etüt, <em>soru çözümü.</em></>}
+            lead={COURSE_WEEK.lead}
+          />
+          <CourseWeek />
+        </div>
+      </section>
+
+      <section className="section section--ink">
+        <div className="container">
+          <TrialClub />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <SectionHead
+            eyebrow="Kurs Yaşamı"
+            title={<>Dersin <em>dışında da.</em></>}
+            lead="Kütüphaneden rehberlik görüşmesine, deneme analizinden aileyle iletişime; öğrencinin haftasını tamamlayan çalışmalar."
+          />
+          <CourseLife />
         </div>
       </section>
 
@@ -76,10 +150,10 @@ export function Courses() {
       <section className="section section--paper">
         <div className="container faqwrap">
           <div>
-            <SectionHead eyebrow="Sık Sorulan Sorular" title={<>Merak <em>edilenler.</em></>} lead="Kayıt sürecinden sınıf yapısına, deneme analizinden veli takibine kadar kurslarımızla ilgili temel başlıklar." />
+            <SectionHead eyebrow="Velilerin Sık Sorduğu Sorular" title={<>Merak <em>edilenler.</em></>} lead="Şube ve program seçiminden kayıt sürecine, deneme analizinden veli takibine kadar kurslarımızla ilgili temel başlıklar." />
           </div>
           <div data-reveal>
-            <Faq items={COURSE_FAQ} />
+            <Faq items={[...PARENT_FAQ, ...COURSE_FAQ]} />
           </div>
         </div>
       </section>
@@ -95,6 +169,7 @@ export function CourseDetail() {
   if (!c) return <Navigate to="/kurslar" replace />
   const k = COURSE_CONTENT[slug]
   const others = COURSES.filter((x) => x.slug !== slug)
+  const cat = BRANCH_CATALOG[slug]
 
   return (
     <>
@@ -147,6 +222,20 @@ export function CourseDetail() {
           </aside>
         </div>
       </section>
+
+      {/* Katalog: şubenin öne çıkanları */}
+      {cat && (
+        <section className="section section--ink">
+          <div className="container split-intro">
+            <SectionHead
+              light
+              eyebrow={`${c.district} Şubesi · ${cat.scope}`}
+              title={<>Şubede <em>öne çıkanlar.</em></>}
+            />
+            <Notes items={cat.blocks} cols={2} light />
+          </div>
+        </section>
+      )}
 
       {/* Programlar */}
       <section className="section" id="programlar">
@@ -258,6 +347,7 @@ export function CourseDetail() {
           <div className="others">
             {others.map((o) => (
               <Link key={o.slug} to={`/kurslar/${o.slug}`} className="other" data-reveal>
+                <img src={COURSE_IMG[o.slug]} alt="" loading="lazy" className="other__img" />
                 <span className="other__name">{o.district}</span>
                 <span className="other__meta">{o.focus} · {o.county}</span>
                 <ArrowUpRight />

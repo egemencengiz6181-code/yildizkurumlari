@@ -12,7 +12,7 @@ function Header() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -25,57 +25,73 @@ function Header() {
 
   return (
     <>
-    <header className={`header ${scrolled ? 'header--solid' : ''} ${open ? 'header--open' : ''}`}>
-      <div className="header__bar">
-        <Link to="/" className="header__logo" aria-label="Yıldız Eğitim Kurumları ana sayfa">
-          <Logo />
-        </Link>
-        <nav className="header__nav" aria-label="Ana menü">
-          {NAV.slice(1).map((n) => (
-            <NavLink key={n.to} to={n.to} className="header__link">
-              {n.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="header__actions">
-          <a href={`tel:${BRAND.phoneHref}`} className="header__phone">
-            <Phone /> {BRAND.phone}
-          </a>
-          <Link to="/iletisim#on-kayit" className="btn btn--gold btn--sm">
-            Ön Kayıt
-          </Link>
-          <button
-            className="burger"
-            aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
-            aria-expanded={open}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span />
-            <span />
-          </button>
+      <header className={`header ${scrolled ? 'header--solid' : ''} ${open ? 'header--open' : ''}`}>
+        <div className="header__util">
+          <div className="container header__util-in">
+            <span>{BRAND.heritage}</span>
+            <span className="header__util-r">
+              <a href={`tel:${BRAND.phoneHref}`}><Phone width={12} height={12} /> {BRAND.phone}</a>
+              <a href={BRAND.instagram} target="_blank" rel="noreferrer"><Instagram width={12} height={12} /> Instagram</a>
+              <Link to="/iletisim#on-kayit">2026–2027 Ön Kayıt</Link>
+            </span>
+          </div>
         </div>
-      </div>
-
-    </header>
-      <div className={`menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-        <StarMark size={520} className="menu__star" />
-        <div className="menu__inner">
-          <nav className="menu__nav">
-            {NAV.map((n, i) => (
-              <NavLink key={n.to} to={n.to} end className="menu__link" style={{ transitionDelay: `${120 + i * 60}ms` }}>
-                <span className="menu__num">0{i + 1}</span>
+        <div className="header__bar container">
+          <nav className="header__nav header__nav--left" aria-label="Ana menü">
+            {NAV.slice(1, 4).map((n) => (
+              <NavLink key={n.to} to={n.to} className="header__link">
                 {n.label}
               </NavLink>
             ))}
           </nav>
+          <Link to="/" className="header__logo" aria-label="Yıldız Eğitim Kurumları ana sayfa">
+            <Logo />
+          </Link>
+          <div className="header__right">
+            <nav className="header__nav" aria-label="Diğer sayfalar">
+              {NAV.slice(4).map((n) => (
+                <NavLink key={n.to} to={n.to} className="header__link">
+                  {n.label}
+                </NavLink>
+              ))}
+            </nav>
+            <Link to="/iletisim#on-kayit" className="btn btn--gold btn--sm header__cta">
+              Ön Kayıt
+            </Link>
+            <button
+              className="burger"
+              aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span className="burger__label">{open ? 'Kapat' : 'Menü'}</span>
+              <span className="burger__lines"><i /><i /></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className={`menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+        <StarMark size={720} className="menu__star" />
+        <div className="container menu__inner">
+          <nav className="menu__nav">
+            {NAV.map((n, i) => (
+              <NavLink key={n.to} to={n.to} end className="menu__link" style={{ transitionDelay: `${100 + i * 50}ms` }} tabIndex={open ? undefined : -1}>
+                <span className="menu__num">0{i + 1}</span>
+                <span className="menu__label">{n.label}</span>
+              </NavLink>
+            ))}
+          </nav>
           <div className="menu__side">
-            <p className="eyebrow">Kurumlarımız</p>
-            <Link to="/okul" className="menu__sub">{SCHOOL.name}</Link>
+            <p className="eyebrow eyebrow--light">Okul</p>
+            <Link to="/okul" className="menu__sub" tabIndex={open ? undefined : -1}>{SCHOOL.name}</Link>
+            <p className="eyebrow eyebrow--light menu__gap">Kurs Şubeleri</p>
             {COURSES.map((c) => (
-              <Link key={c.slug} to={`/kurslar/${c.slug}`} className="menu__sub">
-                {c.name}
+              <Link key={c.slug} to={`/kurslar/${c.slug}`} className="menu__sub" tabIndex={open ? undefined : -1}>
+                {c.district} <small>{c.county}</small>
               </Link>
             ))}
+            <a href={`tel:${BRAND.phoneHref}`} className="menu__phone" tabIndex={open ? undefined : -1}>{BRAND.phone}</a>
           </div>
         </div>
       </div>
@@ -86,46 +102,51 @@ function Header() {
 function Footer() {
   return (
     <footer className="footer">
-      <div className="footer__top container">
+      <div className="container footer__lead">
         <div className="footer__brand">
           <Logo stacked />
         </div>
-        <div className="footer__cols">
-          <div>
-            <p className="eyebrow">Okul</p>
-            <Link to="/okul" className="footer__name">{SCHOOL.name}</Link>
-            <div className="footer__levels">
-              {SCHOOL.levels.map((l) => (
-                <Link key={l.key} to={`/okul#${l.key}`}>{l.title}</Link>
-              ))}
-            </div>
-            <p className="footer__addr">{SCHOOL.address}</p>
-            {SCHOOL.phones.map((p) => (
-              <a key={p.href} href={`tel:${p.href}`} className="footer__tel">{p.label}</a>
-            ))}
-          </div>
-          <div className="footer__courses">
-            <p className="eyebrow">Kurslarımız</p>
-            {COURSES.map((c) => (
-              <div key={c.slug} className="footer__course">
-                <Link to={`/kurslar/${c.slug}`} className="footer__name">{c.name}</Link>
-                <a href={`tel:${c.phones[0].href}`} className="footer__tel">{c.phones[0].label}</a>
-              </div>
-            ))}
-          </div>
-          <div>
-            <p className="eyebrow">Keşfet</p>
-            {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="footer__link">{n.label}</Link>
-            ))}
-            <a href={BRAND.instagram} target="_blank" rel="noreferrer" className="footer__link footer__ig">
-              <Instagram /> Instagram
-            </a>
-          </div>
+        <div className="footer__invite">
+          <p className="footer__motto">{BRAND.motto}.</p>
+          <Link to="/iletisim#on-kayit" className="btn btn--gold">2026–2027 Ön Kayıt <Arrow /></Link>
         </div>
       </div>
-      <div className="footer__giant" aria-hidden="true">Başarmak sanattır</div>
-      <div className="footer__bottom container">
+
+      <div className="container footer__cols">
+        <div>
+          <p className="footer__h">Okul</p>
+          <Link to="/okul" className="footer__name">{SCHOOL.name}</Link>
+          <div className="footer__levels">
+            {SCHOOL.levels.map((l) => (
+              <Link key={l.key} to={`/okul#${l.key}`}>{l.title}</Link>
+            ))}
+          </div>
+          <p className="footer__addr">{SCHOOL.address}</p>
+          {SCHOOL.phones.map((p) => (
+            <a key={p.href} href={`tel:${p.href}`} className="footer__tel">{p.label}</a>
+          ))}
+        </div>
+        <div className="footer__courses">
+          <p className="footer__h">Tarabya Yıldız Kurs</p>
+          {COURSES.map((c) => (
+            <div key={c.slug} className="footer__course">
+              <Link to={`/kurslar/${c.slug}`} className="footer__name">{c.district} <small>{c.county}</small></Link>
+              <a href={`tel:${c.phones[0].href}`} className="footer__tel">{c.phones[0].label}</a>
+            </div>
+          ))}
+        </div>
+        <div>
+          <p className="footer__h">Keşfet</p>
+          {NAV.map((n) => (
+            <Link key={n.to} to={n.to} className="footer__link">{n.label}</Link>
+          ))}
+          <a href={BRAND.instagram} target="_blank" rel="noreferrer" className="footer__link footer__ig">
+            <Instagram /> Instagram
+          </a>
+        </div>
+      </div>
+
+      <div className="container footer__bottom">
         <span>© {new Date().getFullYear()} {BRAND.name}. Tüm hakları saklıdır.</span>
         <span className="footer__ted">
           <img src="/img/logo/ted.png" alt="" /> Tarabya Yıldız Schools, TED Akreditasyon ve Danışmanlık (TED AD) kapsamındadır.
@@ -144,7 +165,7 @@ const WhatsApp = (p) => (
 function FloatingCall() {
   return (
     <a className="fab" href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp ile yazın">
-      <WhatsApp width={22} height={22} />
+      <WhatsApp width={20} height={20} />
     </a>
   )
 }
@@ -166,13 +187,13 @@ function MobileBar() {
   return (
     <nav className="mbar" aria-label="Hızlı iletişim">
       <a href={`tel:${phone}`} className="mbar__item">
-        <Phone width={18} height={18} /> Ara
+        <Phone width={16} height={16} /> Ara
       </a>
       <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer" className="mbar__item">
-        <WhatsApp /> WhatsApp
+        <WhatsApp width={16} height={16} /> WhatsApp
       </a>
       <a href="/iletisim#on-kayit" onClick={enroll} className="mbar__item mbar__item--gold">
-        Ön Kayıt <Arrow />
+        Ön Kayıt <Arrow width={15} height={15} />
       </a>
     </nav>
   )
@@ -208,26 +229,37 @@ export default function Layout() {
   )
 }
 
+/** İç sayfa başlığı: solda lacivert metin paneli, sağda fotoğraf. */
 export function PageHero({ eyebrow, title, lead, image, children }) {
   return (
     <section className="phero">
-      {image && <img className="phero__bg" src={image} alt="" />}
-      <div className="phero__shade" />
-      <StarMark size={640} className="phero__star" />
-      <div className="container phero__inner">
-        <p className="eyebrow eyebrow--light">{eyebrow}</p>
-        <h1 className="phero__title">{title}</h1>
-        {lead && <p className="phero__lead">{lead}</p>}
-        {children}
+      <div className="phero__panel">
+        <div className="phero__inner">
+          <nav className="phero__crumbs" aria-label="Konum">
+            <Link to="/">Ana Sayfa</Link>
+            <span>/</span>
+            <span>{eyebrow}</span>
+          </nav>
+          <h1 className="phero__title">{title}</h1>
+          <span className="phero__rule" aria-hidden="true" />
+          {lead && <p className="phero__lead">{lead}</p>}
+          {children}
+        </div>
+        <StarMark size={420} className="phero__star" />
       </div>
+      {image && (
+        <div className="phero__media">
+          <img className="phero__bg" src={image} alt="" fetchPriority="high" />
+        </div>
+      )}
     </section>
   )
 }
 
-export function MoreLink({ to, children }) {
+export function MoreLink({ to, children, light = false }) {
   return (
-    <Link to={to} className="more">
-      {children} <Arrow />
+    <Link to={to} className={`more ${light ? 'more--light' : ''}`}>
+      <span>{children}</span> <Arrow />
     </Link>
   )
 }

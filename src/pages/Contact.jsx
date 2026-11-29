@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { PageHero } from '../components/Layout'
 import { Instagram, Phone, Pin } from '../components/Icons'
 import { EnrollForm, SectionHead } from '../components/Sections'
+import { ENROLL_STEPS } from '../data/catalogContent'
 import { COURSES, SCHOOL } from '../data/site'
 
 export default function Contact() {
@@ -17,6 +18,18 @@ export default function Contact() {
         <div className="container contact-grid">
           <div>
             <SectionHead eyebrow="Ön Kayıt & Bilgi" title={<>Sizi <em>arayalım.</em></>} lead="Formu doldurun; eğitim danışmanlarımız kurum, program ve burs olanakları hakkında sizi bilgilendirsin." />
+            <div className="esteps" data-reveal>
+              <p className="esteps__lead">{ENROLL_STEPS.lead}</p>
+              {ENROLL_STEPS.items.map((it, i) => (
+                <div key={it.title} className="esteps__item">
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{it.title}</h3>
+                    <p>{it.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
           <div data-reveal>
             <EnrollForm />

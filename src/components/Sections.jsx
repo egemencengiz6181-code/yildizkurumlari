@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { StarMark } from './Brand'
 import { Counter } from './motion'
-import { Arrow, ArrowUpRight, Check } from './Icons'
-import { BRAND, COURSE_METHOD, COURSES, SCHOOL, STATS, TED, TESTIMONIALS } from '../data/site'
+import { Arrow, ArrowUpRight } from './Icons'
+import { BRAND, COURSE_IMG, COURSE_METHOD, COURSES, SCHOOL, STATS, TED, TESTIMONIALS } from '../data/site'
 import { COURSE_JOURNEY } from '../data/courseFaq'
+import { COURSE_LIFE, COURSE_WEEK, LEVEL_PROGRAMS, TRIAL_CLUB } from '../data/catalogContent'
+
+const pad = (n) => String(n).padStart(2, '0')
 
 export function SectionHead({ eyebrow, title, lead, light = false, align = 'left' }) {
   return (
@@ -16,21 +19,36 @@ export function SectionHead({ eyebrow, title, lead, light = false, align = 'left
   )
 }
 
+/** Başlıklı kısa metin blokları (katalog içerikleri için). */
+export function Notes({ items, cols = 2, light = false, numbered = true }) {
+  return (
+    <div className={`notes notes--${cols} ${light ? 'notes--light' : ''}`}>
+      {items.map((it, i) => (
+        <article key={it.title} className="note" data-reveal style={{ '--d': `${(i % cols) * 90}ms` }}>
+          {numbered && <span className="note__n">{pad(i + 1)}</span>}
+          <h3 className="note__title">{it.title}</h3>
+          <p className="note__text">{it.text}</p>
+        </article>
+      ))}
+    </div>
+  )
+}
+
 /* ── Manifesto ──────────────────────────────────────── */
 export function Manifesto() {
   const pillars = [
     {
-      n: '01',
+      n: 'I',
       title: 'Öğretmen kökenli yönetim',
       text: 'Yönetim kurulumuzun tamamı, kariyerine kara tahtanın önünde başlamış eğitimcilerden oluşur. Kararlarımızı sınıfı bilen insanlar verir.',
     },
     {
-      n: '02',
+      n: 'II',
       title: 'Tek odak: öğrenci',
       text: 'Kadromuzu, zamanımızı ve yatırımımızı öğrencinin gelişimine ayırırız. Ölçme-değerlendirmeden rehberliğe her süreç, eğitimcilerin uzmanlığıyla tasarlanır.',
     },
     {
-      n: '03',
+      n: 'III',
       title: 'Yarım asırlık birikim',
       text: 'Nesiller yetiştiren sınav disiplinimiz ile TED’in 98 yıllık eğitim geleneği bugün tek çatı altında: Yıldız.',
     },
@@ -71,7 +89,7 @@ export function Stats({ dark = false }) {
               <Counter to={s.value} suffix={s.suffix} />
             </span>
             <span className="stat__label">{s.label}</span>
-            <span className="stat__note">{s.note} <ArrowUpRight /></span>
+            <span className="stat__note">{s.note} <ArrowUpRight width={14} height={14} /></span>
           </Link>
         ))}
       </div>
@@ -85,6 +103,7 @@ export function TwoWorlds() {
     <section className="worlds">
       <div className="container">
         <SectionHead
+          align="center"
           eyebrow="Tek Çatı, İki Dünya"
           title={<>Bir okul. Beş kurs.<br /><em>Tek bir eğitim anlayışı.</em></>}
         />
@@ -97,18 +116,18 @@ export function TwoWorlds() {
               <span className="world__tag">Okul · TED AD</span>
               <h3 className="world__title">Tarabya Yıldız Schools</h3>
               <p className="world__text">Okul öncesi, ilkokul ve ortaokul. TED Akreditasyon ve Danışmanlık (TED AD) kapsamında, Boğaz’ın kıyısında çift dilli eğitim.</p>
-              <span className="world__cta">Okulu keşfedin <ArrowUpRight /></span>
+              <span className="world__cta">Okulu keşfedin <Arrow /></span>
             </div>
           </Link>
-          <Link to="/kurslar" className="world world--alt" data-reveal style={{ '--d': '140ms' }}>
+          <Link to="/kurslar" className="world" data-reveal style={{ '--d': '140ms' }}>
             <div className="world__media">
               <img src="/img/kurs/etut-salonu.jpg" alt="Yıldız kursu etüt salonu" loading="lazy" />
             </div>
             <div className="world__body">
               <span className="world__tag">Kurslar · LGS & YKS</span>
-              <h3 className="world__title">Yıldız Kurs</h3>
+              <h3 className="world__title">Tarabya Yıldız Kurs</h3>
               <p className="world__text">Tarabya, Şirinevler, Sefaköy, Halkalı ve Mimaroba. Nesiller yetiştiren sınav disiplini, şimdi yapay zekâ destekli analizle daha da güçlü.</p>
-              <span className="world__cta">Kursları keşfedin <ArrowUpRight /></span>
+              <span className="world__cta">Kursları keşfedin <Arrow /></span>
             </div>
           </Link>
         </div>
@@ -130,39 +149,60 @@ const COMPASS = [
 ]
 
 export function Compass({ link = true }) {
+  const [active, setActive] = useState(0)
+  // Afişteki yerleşim: tekler sağda, çiftler solda.
+  const left = [1, 3, 5, 7]
+  const right = [0, 2, 4, 6]
+  const item = (i) => (
+    <li key={i}>
+      <button
+        type="button"
+        className={`compass__item ${active === i ? 'is-on' : ''}`}
+        onMouseEnter={() => setActive(i)}
+        onFocus={() => setActive(i)}
+        onClick={() => setActive(i)}
+      >
+        <span className="compass__n">{i + 1}</span>
+        <span className="compass__label">{COMPASS[i]}</span>
+      </button>
+    </li>
+  )
   return (
     <section className="compass" id="pusula">
-      <div className="container compass__grid">
-        <figure className="compass__poster" data-reveal>
-          <img
-            src="/img/okul/pusula.jpg"
-            alt={`Logomuzdaki yıldız, eğitimdeki pusulamız: ${COMPASS.map((c, i) => `${i + 1}. ${c}`).join(', ')}. Tarabya Yıldız Schools — Her yönüyle geleceğe hazır bir nesil yetiştiriyoruz.`}
-            loading="lazy"
-          />
-        </figure>
-        <div className="compass__body">
-          <p className="eyebrow" data-reveal>Pusulamız</p>
-          <h2 className="compass__title" data-reveal>
-            Logomuzdaki yıldız, <em>eğitimdeki pusulamız.</em>
+      <div className="container">
+        <div className="compass__head" data-reveal>
+          <p className="eyebrow eyebrow--light">Pusulamız</p>
+          <h2 className="compass__title">
+            Logomuzdaki yıldız, sadece bir şekil değil, <em>eğitimdeki pusulamız.</em>
           </h2>
-          <p className="compass__text" data-reveal>
+        </div>
+
+        <div className="compass__stage" data-reveal>
+          <ol className="compass__col compass__col--left">{left.map(item)}</ol>
+          <div className="compass__dial" aria-hidden="true">
+            <span className="compass__ring" />
+            <span className="compass__ring compass__ring--2" />
+            <div className="compass__star" style={{ transform: `rotate(${active * 45}deg)` }}>
+              <StarMark size={360} />
+            </div>
+            <span className="compass__current">{pad(active + 1)}</span>
+          </div>
+          <ol className="compass__col compass__col--right">{right.map(item)}</ol>
+        </div>
+
+        <div className="compass__foot" data-reveal>
+          <p className="compass__text">
             Logomuzdaki sekiz kollu yıldızın her kolu, eğitim anlayışımızın bir yönünü gösterir. Akademik
             başarıdan değerlere, kampüsten dünyaya açılan vizyona kadar her yönüyle geleceğe hazır bir nesil yetiştiriyoruz.
           </p>
-          <ol className="compass__list" data-reveal>
-            {COMPASS.map((c, i) => (
-              <li key={c}>
-                <span>{i + 1}</span>
-                {c}
-              </li>
-            ))}
-          </ol>
+          <p className="compass__sign">
+            Tarabya Yıldız Koleji
+            <strong>Her yönüyle geleceğe hazır bir nesil yetiştiriyoruz.</strong>
+          </p>
           {link && (
-            <div data-reveal>
-              <Link to="/okul" className="more">
-                Tarabya Yıldız Schools’u keşfedin <Arrow />
-              </Link>
-            </div>
+            <Link to="/okul" className="more more--light">
+              <span>Tarabya Yıldız Schools’u keşfedin</span> <Arrow />
+            </Link>
           )}
         </div>
       </div>
@@ -174,11 +214,10 @@ export function Compass({ link = true }) {
 export function TedBlock({ full = false }) {
   return (
     <section className="ted" id="ted">
-      <StarMark size={900} className="ted__star" />
       <div className="container">
         <div className="ted__head">
           <div data-reveal>
-            <p className="eyebrow eyebrow--light">TED Akreditasyon ve Danışmanlık</p>
+            <p className="eyebrow">TED Akreditasyon ve Danışmanlık</p>
             <h2 className="ted__title">
               98 yıllık bir geleneğin <em>güvencesiyle.</em>
             </h2>
@@ -192,7 +231,7 @@ export function TedBlock({ full = false }) {
         <ol className="ted__steps">
           {TED.steps.map((s, i) => (
             <li key={s.title} className="ted__step" data-reveal style={{ '--d': `${i * 110}ms` }}>
-              <span className="ted__stepn">0{i + 1}</span>
+              <span className="ted__stepn">{pad(i + 1)}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </li>
@@ -231,7 +270,7 @@ export function CourseIndex() {
       {COURSES.map((c, i) => (
         <li key={c.slug} data-reveal style={{ '--d': `${i * 80}ms` }}>
           <Link to={`/kurslar/${c.slug}`} className="crow">
-            <span className="crow__n">0{i + 1}</span>
+            <span className="crow__n">{pad(i + 1)}</span>
             <span className="crow__name">
               {c.district}
               <small>{c.county}</small>
@@ -239,6 +278,9 @@ export function CourseIndex() {
             <span className="crow__focus">{c.focus}</span>
             <span className="crow__grades">{c.grades}</span>
             <span className="crow__go"><Arrow /></span>
+            <span className="crow__peek" aria-hidden="true">
+              <img src={COURSE_IMG[c.slug]} alt="" loading="lazy" />
+            </span>
           </Link>
         </li>
       ))}
@@ -252,7 +294,7 @@ export function Method() {
     <div className="method">
       {COURSE_METHOD.map((m, i) => (
         <div key={m.title} className="method__item" data-reveal style={{ '--d': `${(i % 3) * 100}ms` }}>
-          <StarMark size={22} className="method__star" />
+          <span className="method__n">{pad(i + 1)}</span>
           <h3>{m.title}</h3>
           <p>{m.text}</p>
         </div>
@@ -267,12 +309,198 @@ export function Journey() {
     <ol className="journey">
       {COURSE_JOURNEY.map((j, i) => (
         <li key={j.title} className="journey__step" data-reveal style={{ '--d': `${i * 100}ms` }}>
-          <span className="journey__n">0{i + 1}</span>
+          <span className="journey__n">{pad(i + 1)}</span>
           <h3>{j.title}</h3>
           <p>{j.text}</p>
         </li>
       ))}
     </ol>
+  )
+}
+
+/* ── Kademelere göre programlar (katalog) ─────────────── */
+export function LevelPrograms() {
+  const [active, setActive] = useState(0)
+  const l = LEVEL_PROGRAMS[active]
+  return (
+    <div className="levels">
+      <div className="levels__nav" role="tablist" aria-label="Kademeler">
+        {LEVEL_PROGRAMS.map((x, i) => (
+          <button
+            key={x.key}
+            role="tab"
+            aria-selected={i === active}
+            className={`levels__tab ${i === active ? 'is-on' : ''}`}
+            onClick={() => setActive(i)}
+          >
+            <span className="levels__grade">{x.grades}</span>
+            <span className="levels__name">{x.title}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="levels__panel" key={l.key}>
+        <div className="levels__intro">
+          <figure className="levels__media">
+            <img src={l.image} alt={l.title} loading="lazy" />
+          </figure>
+          <div className="levels__lead">
+            <p className="eyebrow">{l.sub}</p>
+            <h3 className="levels__title">{l.title}</h3>
+            <p>{l.lead}</p>
+          </div>
+        </div>
+
+        <div className={`levels__items levels__items--${Math.min(l.items.length, 4)}`}>
+          {l.items.map((it, i) => (
+            <div key={it.title} className="levels__item">
+              <span className="note__n">{pad(i + 1)}</span>
+              <h4>{it.title}</h4>
+              <p>{it.text}</p>
+            </div>
+          ))}
+        </div>
+
+        {l.tips && (
+          <div className="levels__tips">
+            {l.tips.map(([t, d]) => (
+              <div key={t} className="tip">
+                <span className="tip__label">{t}</span>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {l.story && (
+          <div className="atelier">
+            <div className="atelier__head">
+              <p className="eyebrow">Atölye</p>
+              <h4 className="atelier__title">{l.story.title}</h4>
+              <p>{l.story.lead}</p>
+            </div>
+            <div className="atelier__grid">
+              <blockquote className="atelier__story">
+                <span className="atelier__label">Örnek öykü</span>
+                {l.story.text}
+              </blockquote>
+              <div className="atelier__trace">
+                <span className="atelier__label">{l.story.traceTitle}</span>
+                <p>{l.story.trace}</p>
+              </div>
+            </div>
+            <div className="atelier__prompts">
+              {l.story.prompts.map(([t, q]) => (
+                <div key={t} className="prompt">
+                  <span>{t}</span>
+                  <p>{q}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {l.homework && (
+          <div className="atelier atelier--split">
+            <div className="atelier__head">
+              <p className="eyebrow">Hafta içi beş gün</p>
+              <h4 className="atelier__title">{l.homework.title}</h4>
+              <p>{l.homework.lead}</p>
+            </div>
+            <Notes items={l.homework.items} cols={3} />
+          </div>
+        )}
+
+        {l.math && (
+          <div className="mathcard">
+            <div className="mathcard__body">
+              <p className="eyebrow">Atölye</p>
+              <h4 className="atelier__title">{l.math.title}</h4>
+              <p className="mathcard__lead">{l.math.lead}</p>
+              {l.math.items.map((it) => (
+                <div key={it.title} className="mathcard__step">
+                  <h5>{it.title}</h5>
+                  <p>{it.text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mathcard__visual" aria-hidden="true">
+              {[0, 1, 2].map((k) => (
+                <span key={k} className="plate"><i /><i /></span>
+              ))}
+              <strong>{l.math.formula}</strong>
+              <small>{l.math.caption}</small>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/* ── Kurs yaşamı (katalog) ───────────────────────────── */
+export function CourseWeek() {
+  return (
+    <div className="week">
+      <div className="week__steps">
+        {COURSE_WEEK.steps.map((s, i) => (
+          <figure key={s.title} className="week__step" data-reveal style={{ '--d': `${i * 110}ms` }}>
+            <div className="week__media">
+              <img src={s.image} alt={s.title} loading="lazy" />
+              <span className="week__tag">{pad(i + 1)} · {s.title}</span>
+            </div>
+            <figcaption>{s.text}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function TrialClub() {
+  return (
+    <div className="club">
+      <div className="club__head" data-reveal>
+        <p className="eyebrow eyebrow--light">{TRIAL_CLUB.title}</p>
+        <h3 className="club__title">{TRIAL_CLUB.lead}</h3>
+      </div>
+      <ol className="club__steps">
+        {TRIAL_CLUB.steps.map((s, i) => (
+          <li key={s.title} className="club__step" data-reveal style={{ '--d': `${i * 110}ms` }}>
+            <span className="club__n">{pad(i + 1)}</span>
+            <h4>{s.title}</h4>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+export function CourseLife() {
+  return (
+    <div className="life">
+      {COURSE_LIFE.map((b, i) => (
+        <article key={b.key} className={`life__row ${i % 2 ? 'life__row--alt' : ''}`} id={b.key}>
+          <figure className="life__media" data-reveal>
+            <img src={b.image} alt={b.title} loading="lazy" />
+          </figure>
+          <div className="life__body" data-reveal style={{ '--d': '100ms' }}>
+            <span className="life__n">{pad(i + 1)} / {pad(COURSE_LIFE.length)}</span>
+            <h3 className="life__title">{b.title}</h3>
+            <p className="life__lead">{b.lead}</p>
+            <div className="life__items">
+              {b.items.map((it) => (
+                <div key={it.title} className="life__item">
+                  <h4>{it.title}</h4>
+                  <p>{it.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
   )
 }
 
@@ -284,27 +512,33 @@ export function Testimonials({ items = TESTIMONIALS, title = 'Onların başarıs
     <section className="voices">
       <div className="container voices__inner">
         <p className="eyebrow" data-reveal>{title}</p>
+        <StarMark size={28} className="voices__star" />
         <blockquote key={i} className="voices__quote">
-          <span className="voices__mark">“</span>
           {t.quote}
         </blockquote>
         <div className="voices__meta">
-          <div>
+          <div className="voices__who">
             <strong>{t.name}</strong>
             <span>{t.role || t.result}</span>
           </div>
-          <div className="voices__dots">
-            {items.map((_, k) => (
-              <button key={k} className={k === i ? 'is-on' : ''} onClick={() => setI(k)} aria-label={`Yorum ${k + 1}`} />
-            ))}
-          </div>
+          {items.length > 1 && (
+            <div className="voices__nav">
+              <button onClick={() => setI((i - 1 + items.length) % items.length)} aria-label="Önceki yorum">
+                <Arrow style={{ transform: 'scaleX(-1)' }} />
+              </button>
+              <span>{pad(i + 1)} / {pad(items.length)}</span>
+              <button onClick={() => setI((i + 1) % items.length)} aria-label="Sonraki yorum">
+                <Arrow />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>
   )
 }
 
-/* ── Galeri şeridi ───────────────────────────────────── */
+/* ── Galeri (editoryal mozaik) ───────────────────────── */
 const GALLERY = [
   ['/img/okul/bahce-giris.jpg', 'Tarabya Yıldız Schools bahçe girişi'],
   ['/img/okul/satranc.jpg', 'Satranç kulübü'],
@@ -318,15 +552,21 @@ const GALLERY = [
 ]
 
 export function Gallery() {
-  const items = [...GALLERY, ...GALLERY]
   return (
     <section className="gallery" aria-label="Kampüslerimizden kareler">
-      <div className="gallery__track">
-        {items.map(([src, alt], k) => (
-          <figure key={k} className={`gallery__item ${k % 3 === 1 ? 'gallery__item--tall' : ''}`}>
-            <img src={src} alt={k < GALLERY.length ? alt : ''} loading="lazy" />
-          </figure>
-        ))}
+      <div className="container">
+        <div className="gallery__head" data-reveal>
+          <p className="eyebrow">Kampüslerimizden</p>
+          <h2 className="shead__title">Kareler.</h2>
+        </div>
+        <div className="gallery__grid">
+          {GALLERY.map(([src, alt], k) => (
+            <figure key={src} className={`gallery__item gallery__item--${k + 1}`} data-reveal style={{ '--d': `${(k % 3) * 80}ms` }}>
+              <img src={src} alt={alt} loading="lazy" />
+              <figcaption>{alt}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -358,7 +598,7 @@ export function EnrollForm({ defaultUnit = '' }) {
     <form className="enroll" onSubmit={submit}>
       {sent ? (
         <div className="enroll__done">
-          <StarMark size={56} />
+          <StarMark size={48} />
           <h3>Talebiniz alındı.</h3>
           <p>Eğitim danışmanlarımız en kısa sürede sizinle iletişime geçecek.</p>
           <button type="button" className="btn btn--line" onClick={() => setSent(false)}>Yeni talep</button>
@@ -366,9 +606,9 @@ export function EnrollForm({ defaultUnit = '' }) {
       ) : (
         <>
           <ol className="enroll__steps" aria-label="Kayıt süreci">
-            <li className="is-on"><b>1</b> Ön kayıt</li>
-            <li><b>2</b> Görüşme</li>
-            <li><b>3</b> Kesin kayıt</li>
+            <li className="is-on"><b>01</b> Ön kayıt</li>
+            <li><b>02</b> Görüşme</li>
+            <li><b>03</b> Kesin kayıt</li>
           </ol>
           <div className="enroll__row">
             <label className="field">
@@ -402,7 +642,7 @@ export function EnrollForm({ defaultUnit = '' }) {
           </label>
           <div className="enroll__foot">
             <p className="enroll__kvkk">Bu form bir ön kayıt talebidir; kesin kayıt, eğitim danışmanımızla yapacağınız görüşmenin ardından tamamlanır. Gönder’e tıkladığınızda talebiniz WhatsApp üzerinden iletilir.</p>
-            <button className="btn btn--gold" type="submit">
+            <button className="btn btn--ink" type="submit">
               Ön Kayıt Talebi Gönder <Arrow />
             </button>
           </div>
@@ -415,8 +655,11 @@ export function EnrollForm({ defaultUnit = '' }) {
 export function EnrollSection({ defaultUnit }) {
   return (
     <section className="cta" id="on-kayit">
+      <div className="cta__media" aria-hidden="true">
+        <img src="/img/okul/tarabya-bogaz.jpg" alt="" loading="lazy" />
+      </div>
       <div className="container cta__grid">
-        <div data-reveal>
+        <div className="cta__text" data-reveal>
           <p className="eyebrow eyebrow--light">2026 – 2027 Ön Kayıt</p>
           <h2 className="cta__title">
             Başlamaya <em>hazır mısınız?</em>
@@ -425,8 +668,8 @@ export function EnrollSection({ defaultUnit }) {
             Okul ya da kurs; hangi kapıdan girerseniz girin, karşınızda aynı özen olacak. Formu doldurun, eğitim danışmanlarımız sizi arasın.
           </p>
           <div className="cta__lines">
-            <a href={`tel:${BRAND.phoneHref}`}>{BRAND.phone}<small>Tarabya Yıldız Schools</small></a>
-            <a href={`tel:${COURSES[0].phones[0].href}`}>{COURSES[0].phones[0].label}<small>Yıldız Kurs</small></a>
+            <a href={`tel:${BRAND.phoneHref}`}><small>Tarabya Yıldız Schools</small>{BRAND.phone}</a>
+            <a href={`tel:${COURSES[0].phones[0].href}`}><small>Tarabya Yıldız Kurs</small>{COURSES[0].phones[0].label}</a>
           </div>
         </div>
         <div data-reveal style={{ '--d': '120ms' }}>
@@ -436,3 +679,4 @@ export function EnrollSection({ defaultUnit }) {
     </section>
   )
 }
+

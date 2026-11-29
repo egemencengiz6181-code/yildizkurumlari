@@ -253,3 +253,12 @@ export const NAV = [
   { to: '/basari-modeli', label: 'Başarı Modeli' },
   { to: '/iletisim', label: 'İletişim' },
 ]
+
+/** Kurs şubesi kapak görselleri */
+export const COURSE_IMG = {
+  tarabya: '/img/kurs/etut-salonu.jpg',
+  sirinevler: '/img/kurs/sirinevler-bina.jpg',
+  sefakoy: '/img/kurs/bireysel.jpg',
+  halkali: '/img/kurs/sinif.jpg',
+  mimaroba: '/img/kurs/lise-sinif.jpg',
+}

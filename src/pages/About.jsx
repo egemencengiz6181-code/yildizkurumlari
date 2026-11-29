@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { Logo, StarMark } from '../components/Brand'
 import { PageHero } from '../components/Layout'
 import { ArrowUpRight } from '../components/Icons'
-import { EnrollSection, Manifesto, SectionHead, Stats } from '../components/Sections'
+import { EnrollSection, Manifesto, Notes, SectionHead, Stats } from '../components/Sections'
+import { EDU_APPROACH } from '../data/catalogContent'
 import { COURSES, SCHOOL } from '../data/site'
 
 const PRINCIPLES = [
@@ -46,6 +47,18 @@ export default function About() {
               <strong> Yıldız Kurs</strong>.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--ink">
+        <div className="container split-intro">
+          <SectionHead
+            light
+            eyebrow="Yeni Nesil Eğitim Anlayışımız"
+            title={<>Öğrencinin düşüncesini <em>duymak.</em></>}
+            lead="Doğru cevabın ötesine geçer; öğrencinin nasıl düşündüğünü, hatanın nerede başladığını ve teknolojinin derse nasıl yön verdiğini birlikte görürüz."
+          />
+          <Notes items={EDU_APPROACH} cols={2} light />
         </div>
       </section>
 
