@@ -25,7 +25,21 @@ function Header() {
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [open])
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Bulunulan sayfanın linkine dokunulduğunda da (rota değişmese bile) menü kapansın.
+  const closeOnLink = (e) => {
+    if (e.target.closest('a')) setOpen(false)
+  }
 
   return (
     <>
@@ -52,7 +66,7 @@ function Header() {
         </div>
       </header>
 
-      <div className={`menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
+      <div className={`menu ${open ? 'is-open' : ''}`} aria-hidden={!open} onClick={closeOnLink}>
         <div className="menu__media" aria-hidden="true">
           {MENU_IMG.map((src, i) => (
             <img key={src} src={src} alt="" loading="lazy" className={i === hover ? 'is-on' : ''} />
