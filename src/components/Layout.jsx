@@ -5,10 +5,14 @@ import { useReveal } from './motion'
 import { BRAND, COURSES, NAV, SCHOOL } from '../data/site'
 import { Arrow, Instagram, Phone } from './Icons'
 import Seo from './Seo'
+import { Lines, useParallax } from './Lux'
+
+const MENU_IMG = ['/img/okul/tarabya-bogaz.jpg', '/img/okul/ogretmen.jpg', '/img/okul/lobi.jpg', '/img/kurs/etut-salonu.jpg', '/img/kurs/konferans.jpg', '/img/okul/bahce-giris.jpg']
 
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [hover, setHover] = useState(0)
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -26,57 +30,38 @@ function Header() {
   return (
     <>
       <header className={`header ${scrolled ? 'header--solid' : ''} ${open ? 'header--open' : ''}`}>
-        <div className="header__util">
-          <div className="container header__util-in">
-            <span>{BRAND.heritage}</span>
-            <span className="header__util-r">
-              <a href={`tel:${BRAND.phoneHref}`}><Phone width={12} height={12} /> {BRAND.phone}</a>
-              <a href={BRAND.instagram} target="_blank" rel="noreferrer"><Instagram width={12} height={12} /> Instagram</a>
-              <Link to="/iletisim#on-kayit">2026–2027 Ön Kayıt</Link>
-            </span>
-          </div>
-        </div>
         <div className="header__bar container">
-          <nav className="header__nav header__nav--left" aria-label="Ana menü">
-            {NAV.slice(1, 4).map((n) => (
-              <NavLink key={n.to} to={n.to} className="header__link">
-                {n.label}
-              </NavLink>
-            ))}
-          </nav>
+          <button
+            className="burger"
+            aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <span className="burger__lines"><i /><i /></span>
+            <span className="burger__label">{open ? 'Kapat' : 'Menü'}</span>
+          </button>
           <Link to="/" className="header__logo" aria-label="Yıldız Eğitim Kurumları ana sayfa">
             <Logo />
           </Link>
           <div className="header__right">
-            <nav className="header__nav" aria-label="Diğer sayfalar">
-              {NAV.slice(4).map((n) => (
-                <NavLink key={n.to} to={n.to} className="header__link">
-                  {n.label}
-                </NavLink>
-              ))}
-            </nav>
-            <Link to="/iletisim#on-kayit" className="btn btn--gold btn--sm header__cta">
-              Ön Kayıt
+            <a href={`tel:${BRAND.phoneHref}`} className="header__tel"><Phone width={13} height={13} /> {BRAND.phone}</a>
+            <Link to="/iletisim#on-kayit" className="header__enroll">
+              <span>Ön Kayıt</span>
             </Link>
-            <button
-              className="burger"
-              aria-label={open ? 'Menüyü kapat' : 'Menüyü aç'}
-              aria-expanded={open}
-              onClick={() => setOpen((o) => !o)}
-            >
-              <span className="burger__label">{open ? 'Kapat' : 'Menü'}</span>
-              <span className="burger__lines"><i /><i /></span>
-            </button>
           </div>
         </div>
       </header>
 
       <div className={`menu ${open ? 'is-open' : ''}`} aria-hidden={!open}>
-        <StarMark size={720} className="menu__star" />
+        <div className="menu__media" aria-hidden="true">
+          {MENU_IMG.map((src, i) => (
+            <img key={src} src={src} alt="" loading="lazy" className={i === hover ? 'is-on' : ''} />
+          ))}
+        </div>
         <div className="container menu__inner">
           <nav className="menu__nav">
             {NAV.map((n, i) => (
-              <NavLink key={n.to} to={n.to} end className="menu__link" style={{ transitionDelay: `${100 + i * 50}ms` }} tabIndex={open ? undefined : -1}>
+              <NavLink key={n.to} to={n.to} end className="menu__link" style={{ transitionDelay: `${100 + i * 50}ms` }} tabIndex={open ? undefined : -1} onMouseEnter={() => setHover(i)} onFocus={() => setHover(i)}>
                 <span className="menu__num">0{i + 1}</span>
                 <span className="menu__label">{n.label}</span>
               </NavLink>
@@ -103,13 +88,11 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__lead">
-        <div className="footer__brand">
-          <Logo stacked />
-        </div>
-        <div className="footer__invite">
-          <p className="footer__motto">{BRAND.motto}.</p>
-          <Link to="/iletisim#on-kayit" className="btn btn--gold">2026–2027 Ön Kayıt <Arrow /></Link>
-        </div>
+        <StarMark size={34} className="footer__star" />
+        <p className="footer__k">2026–2027 Eğitim-Öğretim Yılı</p>
+        <p className="footer__motto">{BRAND.motto}.</p>
+        <p className="footer__note">Okul ya da kurs; hangi kapıdan girerseniz girin, karşınızda aynı özen olacak.</p>
+        <Link to="/iletisim#on-kayit" className="footer__cta"><span>Ön kayıt oluşturun</span> <Arrow /></Link>
       </div>
 
       <div className="container footer__cols">
@@ -144,6 +127,10 @@ function Footer() {
             <Instagram /> Instagram
           </a>
         </div>
+      </div>
+
+      <div className="container footer__brandrow">
+        <Logo stacked />
       </div>
 
       <div className="container footer__bottom">
@@ -202,6 +189,7 @@ function MobileBar() {
 export default function Layout() {
   const { pathname, hash } = useLocation()
   useReveal()
+  useParallax(pathname)
 
   useEffect(() => {
     if (hash) {
@@ -229,29 +217,28 @@ export default function Layout() {
   )
 }
 
-/** İç sayfa başlığı: solda lacivert metin paneli, sağda fotoğraf. */
+/** İç sayfa başlığı: tam ekran sinematik görsel, ortada büyük harf başlık. */
 export function PageHero({ eyebrow, title, lead, image, children }) {
   return (
-    <section className="phero">
-      <div className="phero__panel">
-        <div className="phero__inner">
-          <nav className="phero__crumbs" aria-label="Konum">
-            <Link to="/">Ana Sayfa</Link>
-            <span>/</span>
-            <span>{eyebrow}</span>
-          </nav>
-          <h1 className="phero__title">{title}</h1>
-          <span className="phero__rule" aria-hidden="true" />
-          {lead && <p className="phero__lead">{lead}</p>}
-          {children}
-        </div>
-        <StarMark size={420} className="phero__star" />
-      </div>
+    <section className="ph">
       {image && (
-        <div className="phero__media">
-          <img className="phero__bg" src={image} alt="" fetchPriority="high" />
+        <div className="ph__media" aria-hidden="true">
+          <img src={image} alt="" fetchPriority="high" data-parallax="0.12" />
         </div>
       )}
+      <span className="ph__shade" />
+      <div className="ph__in">
+        <nav className="ph__crumbs" aria-label="Konum">
+          <Link to="/">Ana Sayfa</Link>
+          <span>·</span>
+          <span>{eyebrow}</span>
+        </nav>
+        <h1 className="ph__title"><Lines lines={[title]} /></h1>
+        <span className="ph__rule" aria-hidden="true" />
+        {lead && <p className="ph__lead">{lead}</p>}
+        {children && <div className="ph__extra">{children}</div>}
+      </div>
+      <span className="ph__scroll" aria-hidden="true"><i /></span>
     </section>
   )
 }

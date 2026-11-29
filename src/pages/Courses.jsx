@@ -19,6 +19,7 @@ import {
   TrialClub,
 } from '../components/Sections'
 import { COURSE_IMG, COURSES } from '../data/site'
+import { Finder } from '../components/Lux'
 
 export { COURSE_IMG }
 
@@ -33,6 +34,8 @@ export function Courses() {
       >
         <Logo stacked kind="kurs" className="phero__brand" />
       </PageHero>
+
+      <Finder />
 
       {/* Katalog: Hakkımızda */}
       <section className="section">

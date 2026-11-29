@@ -6,6 +6,7 @@ import { Arrow, Check, Instagram, Phone, Pin } from '../components/Icons'
 import { Accordion, Faq } from '../components/Detail'
 import { Compass, EnrollSection, SectionHead, TedBlock } from '../components/Sections'
 import { SCHOOL } from '../data/site'
+import { CampusLife } from '../components/Lux'
 import {
   BILINGUAL_DETAIL,
   DAILY_SCHEDULE,
@@ -241,6 +242,8 @@ export default function School() {
           <p className="facilities__outro" data-reveal>{FACILITIES.outro}</p>
         </div>
       </section>
+
+      <CampusLife />
 
       {/* Hizmetler */}
       <section className="section section--paper">

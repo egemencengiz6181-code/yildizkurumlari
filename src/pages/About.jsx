@@ -27,11 +27,9 @@ export default function About() {
 
       <section className="section section--paper">
         <div className="container about-intro">
-          <div data-reveal>
-            <div className="about-intro__logo">
-              <Logo stacked />
-            </div>
-          </div>
+          <figure className="about-intro__fig" data-reveal="img">
+            <img src="/img/okul/ogretmen.jpg" alt="Öğretmenimiz sınıfta" loading="lazy" />
+          </figure>
           <div className="about-intro__text">
             <p className="about-intro__lead" data-reveal>
               Yarım asırdır tek bir alanda uzmanlaşıyoruz: öğrencinin akademik ve kişisel gelişimi.
