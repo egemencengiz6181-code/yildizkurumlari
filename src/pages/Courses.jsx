@@ -20,6 +20,7 @@ import {
 } from '../components/Sections'
 import { COURSE_IMG, COURSES } from '../data/site'
 import { Finder } from '../components/Lux'
+import Img from '../components/Img'
 
 export { COURSE_IMG }
 
@@ -63,7 +64,7 @@ export function Courses() {
             {COURSES.map((c, i) => (
               <Link to={`/kurslar/${c.slug}`} className="ccard" key={c.slug} data-reveal style={{ '--d': `${(i % 3) * 100}ms` }}>
                 <div className="ccard__media">
-                  <img src={COURSE_IMG[c.slug]} alt={c.name} loading="lazy" />
+                  <Img src={COURSE_IMG[c.slug]} alt={c.name} loading="lazy" />
                   <span className="ccard__focus">{c.focus}</span>
                 </div>
                 <div className="ccard__body">
@@ -177,7 +178,7 @@ export function CourseDetail() {
   return (
     <>
       <PageHero eyebrow={`Yıldız Eğitim Kurumları · ${c.side}`} title={<>{c.brand || 'Yıldız Kurs'} <em>{c.district}</em></>} lead={c.blurb} image={COURSE_IMG[c.slug]}>
-        {c.logoLight && <img src={c.logoLight} alt={`${c.name} logosu`} className="phero__brand phero__brand--img" width="576" height="808" />}
+        {c.logoLight && <Img src={c.logoLight} alt={`${c.name} logosu`} className="phero__brand phero__brand--img" width="576" height="808" />}
         <div className="phero__chips">
           <a href="#programlar" className="chip chip--light chip--link">{c.focus} programları <Arrow /></a>
           <a href="#programlar" className="chip chip--light chip--link">{c.grades}</a>
@@ -210,7 +211,7 @@ export function CourseDetail() {
 
           <aside className="course__card" data-reveal>
             {c.logo
-              ? <img src={c.logo} alt={`${c.name} logosu`} className="course__logo course__logo--img" width="576" height="808" loading="lazy" />
+              ? <Img src={c.logo} alt={`${c.name} logosu`} className="course__logo course__logo--img" width="576" height="808" loading="lazy" />
               : <Logo stacked kind="kurs" className="course__logo" />}
             <h3>{c.name}</h3>
             <ul className="contact-list">
@@ -350,7 +351,7 @@ export function CourseDetail() {
           <div className="others">
             {others.map((o) => (
               <Link key={o.slug} to={`/kurslar/${o.slug}`} className="other" data-reveal>
-                <img src={COURSE_IMG[o.slug]} alt="" loading="lazy" className="other__img" />
+                <Img src={COURSE_IMG[o.slug]} alt="" loading="lazy" className="other__img" />
                 <span className="other__name">{o.district}</span>
                 <span className="other__meta">{o.focus} · {o.county}</span>
                 <ArrowUpRight />

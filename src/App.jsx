@@ -1,11 +1,39 @@
 import { Link, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
-import Home from './pages/Home'
-import About from './pages/About'
-import School from './pages/School'
-import { CourseDetail, Courses } from './pages/Courses'
-import Contact from './pages/Contact'
-import Model from './pages/Model'
+import { lazyPage } from './lazyPage'
+
+/* Her sayfa ayrı JS dosyası olarak yüklenir: ana sayfa yalnızca kendi kodunu indirir (hız). */
+const loadCourses = () => import('./pages/Courses')
+const loadBlog = () => import('./pages/Blog')
+
+const Home = lazyPage(() => import('./pages/Home'))
+const About = lazyPage(() => import('./pages/About'))
+const School = lazyPage(() => import('./pages/School'))
+const Courses = lazyPage(loadCourses, 'Courses')
+const CourseDetail = lazyPage(loadCourses, 'CourseDetail')
+const Model = lazyPage(() => import('./pages/Model'))
+const Contact = lazyPage(() => import('./pages/Contact'))
+const BlogList = lazyPage(loadBlog, 'BlogList')
+const BlogPost = lazyPage(loadBlog, 'BlogPost')
+
+export const PAGES = [Home, About, School, Courses, CourseDetail, Model, Contact, BlogList, BlogPost]
+
+/** Verilen adresin sayfa kodunu önceden yükler (hydrate öncesi ve prerender'da). */
+export function preloadRoute(pathname) {
+  const p = pathname.replace(/\/+$/, '') || '/'
+  const page =
+    p === '/' ? Home
+    : p === '/hakkimizda' ? About
+    : p === '/okul' ? School
+    : p === '/kurslar' ? Courses
+    : p.startsWith('/kurslar/') ? CourseDetail
+    : p === '/basari-modeli' ? Model
+    : p === '/iletisim' ? Contact
+    : p === '/blog' ? BlogList
+    : p.startsWith('/blog/') ? BlogPost
+    : null
+  return page ? page.preload() : Promise.resolve()
+}
 
 function NotFound() {
   return (
@@ -29,6 +57,8 @@ export default function App() {
         <Route path="kurslar/:slug" element={<CourseDetail />} />
         <Route path="basari-modeli" element={<Model />} />
         <Route path="iletisim" element={<Contact />} />
+        <Route path="blog" element={<BlogList />} />
+        <Route path="blog/:slug" element={<BlogPost />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

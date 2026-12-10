@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Arrow, ArrowUpRight } from './Icons'
 import { COURSE_IMG, COURSES, SCHOOL } from '../data/site'
 import { BRANCH_CATALOG } from '../data/catalogContent'
+import Img from './Img'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -71,7 +72,7 @@ export function CampusLife() {
       <div className="life2__grid">
         {LIFE.map(([src, alt, tag], i) => (
           <figure key={src} className="life2__item" data-reveal="img" style={{ '--d': `${(i % 3) * 120}ms` }}>
-            <img src={src} alt={alt} loading="lazy" />
+            <Img src={src} alt={alt} loading="lazy" />
             <figcaption><small>{tag}</small>{alt}</figcaption>
           </figure>
         ))}
@@ -146,7 +147,7 @@ export function Finder() {
           <div className="finder__cards">
             {schoolLevel && (
               <Link to={`/okul#${schoolLevel.key}`} className="fcard fcard--school">
-                <span className="fcard__img"><img src="/img/okul/logo-duvar.jpg" alt="" loading="lazy" /></span>
+                <span className="fcard__img"><Img src="/img/okul/logo-duvar.jpg" alt="" loading="lazy" /></span>
                 <span className="fcard__body">
                   <span className="fcard__tag">Okul · {schoolLevel.title}</span>
                   <span className="fcard__name">{SCHOOL.name}</span>
@@ -157,7 +158,7 @@ export function Finder() {
             )}
             {branches.map((c) => (
               <Link key={c.slug} to={`/kurslar/${c.slug}`} className="fcard">
-                <span className="fcard__img"><img src={COURSE_IMG[c.slug]} alt="" loading="lazy" /></span>
+                <span className="fcard__img"><Img src={COURSE_IMG[c.slug]} alt="" loading="lazy" /></span>
                 <span className="fcard__body">
                   <span className="fcard__tag">Kurs · {c.focus}</span>
                   <span className="fcard__name">{c.district}</span>

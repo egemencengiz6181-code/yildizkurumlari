@@ -5,6 +5,7 @@ import { ArrowUpRight } from '../components/Icons'
 import { EnrollSection, Manifesto, Notes, SectionHead, Stats } from '../components/Sections'
 import { EDU_APPROACH } from '../data/catalogContent'
 import { COURSES, SCHOOL } from '../data/site'
+import Img from '../components/Img'
 
 const PRINCIPLES = [
   ['Öğrenci önce gelir', 'Her karar, önce sınıftaki öğrenciye ne kazandıracağı sorusuyla başlar.'],
@@ -28,7 +29,7 @@ export default function About() {
       <section className="section section--paper">
         <div className="container about-intro">
           <figure className="about-intro__fig" data-reveal="img">
-            <img src="/img/okul/ogretmen.jpg" alt="Öğretmenimiz sınıfta" loading="lazy" />
+            <Img src="/img/okul/ogretmen.jpg" alt="Öğretmenimiz sınıfta" loading="lazy" />
           </figure>
           <div className="about-intro__text">
             <p className="about-intro__lead" data-reveal>
@@ -87,7 +88,7 @@ export default function About() {
             </div>
             <div className="architecture__branches">
               <Link to="/okul" className="architecture__node architecture__node--school">
-                <img src="/img/logo/tarabya-schools-navy.png" alt="" />
+                <Img src="/img/logo/tarabya-schools-navy.png" alt="" />
                 <span>{SCHOOL.name}</span>
                 <small>Okul · TED AD</small>
                 <ArrowUpRight />

@@ -1,12 +1,14 @@
 import { LOGO_ART } from './logoArt'
 
 /**
- * Kurumsal logolar: Yıldız Eğitim Kurumları ve Yıldız Kurs.
+ * Kurumsal logolar: Tarabya Yıldız Eğitim Kurumları ve Yıldız Kurs.
  * Çizimler logolardan vektörleştirildi (logoArt.js). Her parça sayfada bir kez <defs> içinde tanımlanır,
  * kullanıldığı yerlerde <use> ile çağrılır; böylece yıldız onlarca kez kullanılsa da HTML şişmez.
  */
 const KINDS = { egitim: 'e', kurs: 'k' }
 const PARTS = ['star', 'word', 'sub', 'tag', 'rules']
+/** Logoda bulunan parçalar (yeni Eğitim Kurumları logosunda slogan ve çizgi yok). */
+const partsOf = (kind) => PARTS.filter((p) => LOGO_ART[kind][p])
 
 /** Layout'ta bir kez render edilir. */
 export function LogoDefs() {
@@ -14,7 +16,7 @@ export function LogoDefs() {
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
       <defs>
         {Object.entries(KINDS).map(([kind, k]) =>
-          PARTS.map((p) => <path key={`${k}-${p}`} id={`y${k}-${p}`} d={LOGO_ART[kind][p].d} />),
+          partsOf(kind).map((p) => <path key={`${k}-${p}`} id={`y${k}-${p}`} d={LOGO_ART[kind][p].d} />),
         )}
       </defs>
     </svg>
@@ -54,15 +56,16 @@ export function StarMark({ size = 40, className = '', color = 'currentColor', ki
  */
 export function Logo({ stacked = false, kind = 'egitim', className = '', label }) {
   const k = KINDS[kind]
-  const name = label || (kind === 'kurs' ? 'Yıldız Kurs' : 'Yıldız Eğitim Kurumları')
+  const name = label || (kind === 'kurs' ? 'Yıldız Kurs' : 'Tarabya Yıldız Eğitim Kurumları')
+  const parts = partsOf(kind)
   if (stacked) {
     return (
-      <svg className={`logo logo--stacked ${className}`} viewBox={viewBox(kind, PARTS, 2)} role="img" aria-label={`${name} — başarmak sanattır`}>
+      <svg className={`logo logo--stacked ${className}`} viewBox={viewBox(kind, parts, 2)} role="img" aria-label={parts.includes('tag') ? `${name} — başarmak sanattır` : name}>
         <use href={`#y${k}-star`} className="logo__gold" />
-        <use href={`#y${k}-rules`} className="logo__gold" />
+        {parts.includes('rules') && <use href={`#y${k}-rules`} className="logo__gold" />}
         <use href={`#y${k}-word`} />
         <use href={`#y${k}-sub`} />
-        <use href={`#y${k}-tag`} />
+        {parts.includes('tag') && <use href={`#y${k}-tag`} />}
       </svg>
     )
   }

@@ -4,6 +4,7 @@ import { Check } from '../components/Icons'
 import { EnrollSection, SectionHead } from '../components/Sections'
 import { MEGA_DAY, MODEL_STEPS } from '../data/modelContent'
 import { MODEL_PHASES, MODEL_PRACTICE, TEACHERS } from '../data/catalogContent'
+import Img from '../components/Img'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -64,7 +65,7 @@ export default function Model() {
                 return (
                   <article key={s.slug} id={s.slug} className={`mstep ${i % 2 ? 'mstep--alt' : ''}`}>
                     <figure className="mstep__media" data-reveal>
-                      <img src={s.image} alt={`${s.name}: ${s.poster}`} loading="lazy" width="1200" height="1200" />
+                      <Img src={s.image} alt={`${s.name}: ${s.poster}`} loading="lazy" width="1200" height="1200" />
                     </figure>
                     <div className="mstep__body" data-reveal style={{ '--d': '120ms' }}>
                       <div className="mstep__tag">
@@ -126,7 +127,7 @@ export default function Model() {
             <p className="mega__text mega__text--cat">{TEACHERS.mega.text}</p>
           </div>
           <figure className="mega__media" data-reveal style={{ '--d': '120ms' }}>
-            <img src={MEGA_DAY.image} alt={`${MEGA_DAY.name}: ${MEGA_DAY.poster}`} loading="lazy" width="1200" height="1200" />
+            <Img src={MEGA_DAY.image} alt={`${MEGA_DAY.name}: ${MEGA_DAY.poster}`} loading="lazy" width="1200" height="1200" />
           </figure>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Logo, LogoDefs, StarMark } from './Brand'
 import { useReveal } from './motion'
@@ -6,14 +6,20 @@ import { BRAND, COURSES, NAV, SCHOOL } from '../data/site'
 import { Arrow, Instagram, Phone } from './Icons'
 import Seo from './Seo'
 import { Lines, useParallax } from './Lux'
+import Img from './Img'
+import { POSTS } from '../data/blogMeta'
 
-const MENU_IMG = ['/img/okul/tarabya-bogaz.jpg', '/img/okul/ogretmen.jpg', '/img/okul/lobi.jpg', '/img/kurs/etut-salonu.jpg', '/img/kurs/konferans.jpg', '/img/okul/bahce-giris.jpg']
+const MENU_IMG = ['/img/okul/tarabya-bogaz.jpg', '/img/okul/ogretmen.jpg', '/img/okul/lobi.jpg', '/img/kurs/etut-salonu.jpg', '/img/kurs/konferans.jpg', '/img/kurs/kutuphane.jpg', '/img/okul/bahce-giris.jpg']
 
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [hover, setHover] = useState(0)
+  const [opened, setOpened] = useState(false) // menü görselleri ilk açılışta yüklenir
   const { pathname } = useLocation()
+  useEffect(() => {
+    if (open) setOpened(true)
+  }, [open])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -54,7 +60,7 @@ function Header() {
             <span className="burger__lines"><i /><i /></span>
             <span className="burger__label">{open ? 'Kapat' : 'Menü'}</span>
           </button>
-          <Link to="/" className="header__logo" aria-label="Yıldız Eğitim Kurumları ana sayfa">
+          <Link to="/" className="header__logo" aria-label="Tarabya Yıldız Eğitim Kurumları ana sayfa">
             <Logo />
           </Link>
           <div className="header__right">
@@ -68,9 +74,10 @@ function Header() {
 
       <div className={`menu ${open ? 'is-open' : ''}`} aria-hidden={!open} onClick={closeOnLink}>
         <div className="menu__media" aria-hidden="true">
-          {MENU_IMG.map((src, i) => (
-            <img key={src} src={src} alt="" loading="lazy" className={i === hover ? 'is-on' : ''} />
-          ))}
+          {opened &&
+            MENU_IMG.map((src, i) => (
+              <Img key={src} src={src} alt="" className={i === hover ? 'is-on' : ''} />
+            ))}
         </div>
         <div className="container menu__inner">
           <nav className="menu__nav">
@@ -137,6 +144,10 @@ function Footer() {
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="footer__link">{n.label}</Link>
           ))}
+          <p className="footer__h footer__h--gap">Blog</p>
+          {POSTS.slice(0, 4).map((p) => (
+            <Link key={p.slug} to={`/blog/${p.slug}`} className="footer__link footer__post">{p.seoTitle}</Link>
+          ))}
           <a href={BRAND.instagram} target="_blank" rel="noreferrer" className="footer__link footer__ig">
             <Instagram /> Instagram
           </a>
@@ -150,7 +161,7 @@ function Footer() {
       <div className="container footer__bottom">
         <span>© {new Date().getFullYear()} {BRAND.name}. Tüm hakları saklıdır.</span>
         <span className="footer__ted">
-          <img src="/img/logo/ted.png" alt="" /> Tarabya Yıldız Schools, TED Akreditasyon ve Danışmanlık (TED AD) kapsamındadır.
+          <Img src="/img/logo/ted.png" alt="" /> Tarabya Yıldız Schools, TED Akreditasyon ve Danışmanlık (TED AD) kapsamındadır.
         </span>
       </div>
     </footer>
@@ -200,7 +211,8 @@ function MobileBar() {
   )
 }
 
-export default function Layout() {
+/** Sayfa içeriği her yüklendiğinde (bölünmüş sayfa kodu dahil) animasyon ve kaydırma ayarları. */
+function PageEffects() {
   const { pathname, hash } = useLocation()
   useReveal()
   useParallax(pathname)
@@ -216,13 +228,20 @@ export default function Layout() {
     window.scrollTo(0, 0)
   }, [pathname, hash])
 
+  return null
+}
+
+export default function Layout() {
   return (
     <>
       <Seo />
       <LogoDefs />
       <Header />
       <main>
-        <Outlet />
+        <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+          <Outlet />
+          <PageEffects />
+        </Suspense>
       </main>
       <Footer />
       <FloatingCall />
@@ -232,18 +251,23 @@ export default function Layout() {
 }
 
 /** İç sayfa başlığı: tam ekran sinematik görsel, ortada büyük harf başlık. */
-export function PageHero({ eyebrow, title, lead, image, children }) {
+export function PageHero({ eyebrow, title, lead, image, crumbs = [], article = false, children }) {
   return (
-    <section className="ph">
+    <section className={article ? 'ph ph--article' : 'ph'}>
       {image && (
         <div className="ph__media" aria-hidden="true">
-          <img src={image} alt="" fetchPriority="high" data-parallax="0.12" />
+          <Img src={image} alt="" fetchPriority="high" data-parallax="0.12" />
         </div>
       )}
       <span className="ph__shade" />
       <div className="ph__in">
         <nav className="ph__crumbs" aria-label="Konum">
           <Link to="/">Ana Sayfa</Link>
+          {crumbs.map((c) => (
+            <span key={c.to} className="ph__crumb">
+              <span>·</span> <Link to={c.to}>{c.label}</Link>
+            </span>
+          ))}
           <span>·</span>
           <span>{eyebrow}</span>
         </nav>

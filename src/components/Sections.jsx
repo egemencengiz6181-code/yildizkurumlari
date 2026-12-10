@@ -6,6 +6,7 @@ import { Arrow, ArrowUpRight } from './Icons'
 import { BRAND, COURSE_IMG, COURSE_METHOD, COURSES, SCHOOL, STATS, TED, TESTIMONIALS } from '../data/site'
 import { COURSE_JOURNEY } from '../data/courseFaq'
 import { COURSE_LIFE, COURSE_WEEK, LEVEL_PROGRAMS, TRIAL_CLUB } from '../data/catalogContent'
+import Img from './Img'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -110,7 +111,7 @@ export function TwoWorlds() {
         <div className="worlds__grid">
           <Link to="/okul" className="world" data-reveal>
             <div className="world__media">
-              <img src="/img/okul/lobi.jpg" alt="Tarabya Yıldız Schools giriş lobisi" loading="lazy" />
+              <Img src="/img/okul/lobi.jpg" alt="Tarabya Yıldız Schools giriş lobisi" loading="lazy" />
             </div>
             <div className="world__body">
               <span className="world__tag">Okul · TED AD</span>
@@ -121,7 +122,7 @@ export function TwoWorlds() {
           </Link>
           <Link to="/kurslar" className="world" data-reveal style={{ '--d': '140ms' }}>
             <div className="world__media">
-              <img src="/img/kurs/etut-salonu.jpg" alt="Yıldız kursu etüt salonu" loading="lazy" />
+              <Img src="/img/kurs/etut-salonu.jpg" alt="Yıldız kursu etüt salonu" loading="lazy" />
             </div>
             <div className="world__body">
               <span className="world__tag">Kurslar · LGS & YKS</span>
@@ -137,7 +138,7 @@ export function TwoWorlds() {
 }
 
 /* ── Pusula: logodaki yıldızın sekiz kolu ───────────── */
-const COMPASS = [
+export const COMPASS = [
   'Akademik Kadro',
   'Yabancı Dil Yeterliliği',
   'Sanat ve Spor',
@@ -223,7 +224,7 @@ export function TedBlock({ full = false }) {
             </h2>
           </div>
           <div className="ted__intro" data-reveal style={{ '--d': '120ms' }}>
-            <img src="/img/logo/ted.png" alt="Türk Eğitim Derneği" className="ted__logo" />
+            <Img src="/img/logo/ted.png" alt="Türk Eğitim Derneği" className="ted__logo" />
             <p>{TED.intro}</p>
           </div>
         </div>
@@ -252,10 +253,10 @@ export function TedBlock({ full = false }) {
         <div className="ted__partners" data-reveal>
           <span>TED ailesi</span>
           <a href="https://www.ted.org.tr" target="_blank" rel="noreferrer" aria-label="Türk Eğitim Derneği">
-            <img src="/img/logo/ted.png" alt="Türk Eğitim Derneği" />
+            <Img src="/img/logo/ted.png" alt="Türk Eğitim Derneği" />
           </a>
           <a href="https://tedmem.org" target="_blank" rel="noreferrer" aria-label="TEDMEM">
-            <img src="/img/logo/tedmem.png" alt="TEDMEM" className="ted__wide" />
+            <Img src="/img/logo/tedmem.png" alt="TEDMEM" className="ted__wide" />
           </a>
         </div>
       </div>
@@ -279,7 +280,7 @@ export function CourseIndex() {
             <span className="crow__grades">{c.grades}</span>
             <span className="crow__go"><Arrow /></span>
             <span className="crow__peek" aria-hidden="true">
-              <img src={COURSE_IMG[c.slug]} alt="" loading="lazy" />
+              <Img src={COURSE_IMG[c.slug]} alt="" loading="lazy" />
             </span>
           </Link>
         </li>
@@ -342,7 +343,7 @@ export function LevelPrograms() {
       <div className="levels__panel" key={l.key}>
         <div className="levels__intro">
           <figure className="levels__media">
-            <img src={l.image} alt={l.title} loading="lazy" />
+            <Img src={l.image} alt={l.title} loading="lazy" />
           </figure>
           <div className="levels__lead">
             <p className="eyebrow">{l.sub}</p>
@@ -446,7 +447,7 @@ export function CourseWeek() {
         {COURSE_WEEK.steps.map((s, i) => (
           <figure key={s.title} className="week__step" data-reveal style={{ '--d': `${i * 110}ms` }}>
             <div className="week__media">
-              <img src={s.image} alt={s.title} loading="lazy" />
+              <Img src={s.image} alt={s.title} loading="lazy" />
               <span className="week__tag">{pad(i + 1)} · {s.title}</span>
             </div>
             <figcaption>{s.text}</figcaption>
@@ -483,7 +484,7 @@ export function CourseLife() {
       {COURSE_LIFE.map((b, i) => (
         <article key={b.key} className={`life__row ${i % 2 ? 'life__row--alt' : ''}`} id={b.key}>
           <figure className="life__media" data-reveal>
-            <img src={b.image} alt={b.title} loading="lazy" />
+            <Img src={b.image} alt={b.title} loading="lazy" />
           </figure>
           <div className="life__body" data-reveal style={{ '--d': '100ms' }}>
             <span className="life__n">{pad(i + 1)} / {pad(COURSE_LIFE.length)}</span>
@@ -562,7 +563,7 @@ export function Gallery() {
         <div className="gallery__grid">
           {GALLERY.map(([src, alt], k) => (
             <figure key={src} className={`gallery__item gallery__item--${k + 1}`} data-reveal style={{ '--d': `${(k % 3) * 80}ms` }}>
-              <img src={src} alt={alt} loading="lazy" />
+              <Img src={src} alt={alt} loading="lazy" />
               <figcaption>{alt}</figcaption>
             </figure>
           ))}
@@ -656,7 +657,7 @@ export function EnrollSection({ defaultUnit }) {
   return (
     <section className="cta" id="on-kayit">
       <div className="cta__media" aria-hidden="true">
-        <img src="/img/okul/tarabya-bogaz.jpg" alt="" loading="lazy" />
+        <Img src="/img/okul/tarabya-bogaz.jpg" alt="" loading="lazy" />
       </div>
       <div className="container cta__grid">
         <div className="cta__text" data-reveal>

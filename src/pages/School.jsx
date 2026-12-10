@@ -23,6 +23,7 @@ import {
   TED_FAQ,
 } from '../data/schoolContent'
 import { SCHOOL_FAQ } from '../data/schoolFaq'
+import Img from '../components/Img'
 
 const CAMPUS_IMG = ['/img/okul/laboratuvar.jpg', '/img/okul/ogrenciler-koridor.jpg', '/img/okul/yuzme.jpg', '/img/okul/sanat.jpg', '/img/okul/oyun-bahcesi.jpg']
 const LEVEL_IMG = { 'okul-oncesi': '/img/okul/anasinifi.jpg', ilkokul: '/img/okul/ilkokul-sinif.jpg', ortaokul: '/img/okul/ortaokul-ders.jpg' }
@@ -52,7 +53,7 @@ function LevelTabs() {
       </div>
       <div className="ltabs__panel" key={l.key}>
         <div className="ltabs__media">
-          <img src={LEVEL_IMG[l.key]} alt={l.title} loading="lazy" />
+          <Img src={LEVEL_IMG[l.key]} alt={l.title} loading="lazy" />
         </div>
         <div className="ltabs__body">
           {d.intro.map((p, i) => <p key={i}>{p}</p>)}
@@ -80,9 +81,9 @@ export default function School() {
         image="/img/okul/bina.jpg"
       >
         <div className="phero__logos">
-          <img src="/img/logo/tarabya-schools.png" alt="Tarabya Yıldız Schools" className="phero__schoollogo" />
+          <Img src="/img/logo/tarabya-schools.png" alt="Tarabya Yıldız Schools" className="phero__schoollogo" />
           <span className="phero__x">×</span>
-          <img src="/img/logo/ted.png" alt="Türk Eğitim Derneği" className="phero__ted" />
+          <Img src="/img/logo/ted.png" alt="Türk Eğitim Derneği" className="phero__ted" />
         </div>
       </PageHero>
 
@@ -153,7 +154,7 @@ export default function School() {
       <section className="section">
         <div className="container bilingual__grid">
           <div className="bilingual__media" data-reveal>
-            <img src="/img/okul/anasinifi.jpg" alt="Çift dilli anasınıfı" loading="lazy" />
+            <Img src="/img/okul/anasinifi.jpg" alt="Çift dilli anasınıfı" loading="lazy" />
           </div>
           <div className="bilingual__body" data-reveal>
             <p className="eyebrow"><span><span lang="en">Bilingual Education Program</span> · Anasınıfı, 1 ve 5. Sınıflar</span></p>
@@ -231,7 +232,7 @@ export default function School() {
           <div className="facilities">
             {FACILITIES.items.map((c, i) => (
               <figure className="facility" key={c.title} data-reveal style={{ '--d': `${(i % 3) * 100}ms` }}>
-                <img src={CAMPUS_IMG[i]} alt={c.title} loading="lazy" />
+                <Img src={CAMPUS_IMG[i]} alt={c.title} loading="lazy" />
                 <figcaption>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>

@@ -251,6 +251,7 @@ export const NAV = [
   { to: '/okul', label: 'Okul' },
   { to: '/kurslar', label: 'Kurslar' },
   { to: '/basari-modeli', label: 'Başarı Modeli' },
+  { to: '/blog', label: 'Blog' },
   { to: '/iletisim', label: 'İletişim' },
 ]
 

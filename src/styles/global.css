@@ -9183,3 +9183,735 @@ body {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Blog
+   ========================================================================== */
+.page-loading {
+  min-height: 100vh;
+  background: var(--night);
+}
+.ph__crumb {
+  display: inline-flex;
+  gap: 12px;
+}
+.ph--article .ph__title {
+  max-width: 22ch;
+  margin-inline: auto;
+  font-size: clamp(30px, 4.2vw, 64px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: clamp(28px, 3vw, 44px);
+}
+.bcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.bcard__img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--sand);
+}
+.bcard__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.bcard:hover .bcard__img img {
+  transform: scale(1.04);
+}
+.bcard__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(22px, 2.4vw, 32px);
+}
+.bcard__meta {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.bcard__title {
+  margin: 0 0 14px;
+  font-family: var(--f-display);
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.bcard__title a {
+  color: var(--ink);
+}
+.bcard__excerpt {
+  flex: 1;
+  margin: 0 0 22px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.bcard__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.bcard__more svg {
+  width: 16px;
+}
+
+.article__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+@media (min-width: 1024px) {
+  .article__grid {
+    grid-template-columns: 260px minmax(0, 760px);
+    justify-content: center;
+    gap: clamp(48px, 6vw, 96px);
+  }
+  .article__side {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+}
+.article__meta {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.article__meta span:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+.toc__title {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.toc ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.toc a {
+  color: var(--ink);
+}
+.toc a:hover {
+  color: var(--gold-deep);
+}
+
+.prose {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text);
+}
+.prose__lead {
+  margin: 0 0 32px;
+  font-family: var(--f-display);
+  font-size: clamp(22px, 2vw, 27px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.prose__figure {
+  margin: 0 0 40px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--sand);
+}
+.prose__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.prose h2 {
+  margin: 56px 0 18px;
+  font-family: var(--f-display);
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  scroll-margin-top: 110px;
+}
+.prose h3 {
+  margin: 36px 0 12px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.prose p {
+  margin: 0 0 20px;
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 24px;
+  padding-left: 22px;
+}
+.prose li {
+  margin-bottom: 8px;
+}
+.prose li::marker {
+  color: var(--gold-deep);
+}
+.prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  color: var(--gold-deep);
+}
+.prose strong {
+  font-weight: 700;
+}
+.prose__tip {
+  display: flex;
+  gap: 16px;
+  margin: 32px 0;
+  padding: 24px 28px;
+  background: var(--bone);
+  border-left: 2px solid var(--gold);
+}
+.prose__tip span {
+  color: var(--gold-deep);
+}
+.prose__tip p {
+  margin: 0;
+}
+.prose__table {
+  margin: 28px 0 32px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+.prose table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.prose th,
+.prose td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.prose thead th {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: var(--ink);
+}
+.prose tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.prose tbody tr:nth-child(even) {
+  background: rgba(10, 26, 49, 0.03);
+}
+.prose__faq {
+  margin-top: 56px;
+}
+.prose__cta {
+  margin-top: 64px;
+  padding: clamp(28px, 4vw, 48px);
+  color: var(--ivory);
+  background: var(--ink);
+}
+.prose__cta .eyebrow {
+  color: var(--gold-2);
+}
+.prose__cta-title {
+  margin: 0 0 28px;
+  font-family: var(--f-display);
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.2;
+}
+.prose__cta-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+.prose .prose__cta .btn--ink {
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--gold-2);
+}
+.prose .prose__cta a {
+  color: var(--ivory);
+}
+.prose__cta-alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+}
+.prose__cta-alt svg {
+  width: 16px;
+}
+.prose__branches {
+  margin: 28px 0 0 !important;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-light);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.prose .prose__branches a {
+  color: var(--muted-light);
+}
+.footer__h--gap {
+  margin-top: 32px;
+}
+.footer__post {
+  max-width: 34ch;
+  line-height: 1.45;
+}
+.ph--article {
+  min-height: min(78svh, 760px);
+}
+.ph--article .ph__scroll {
+  display: none;
+}
+
+/* ==========================================================================
+   Ana sayfa kurgusu: Pusula (cümle → yıldız → sekiz yön → final)
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.yon {
+  --q: 0;
+  position: relative;
+  height: 520vh;
+  height: 520svh;
+  background: var(--night);
+  color: var(--ivory);
+}
+.yon__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.yon__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 55% at 70% 50%, rgba(184, 152, 78, 0.16), transparent 70%),
+    radial-gradient(80% 60% at 20% 100%, rgba(24, 50, 92, 0.6), transparent 70%);
+  pointer-events: none;
+}
+
+/* 1. Cümle */
+.yon__quote {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--gutter);
+  text-align: center;
+  transition: opacity 0.9s var(--ease), transform 1.2s var(--ease), filter 0.9s var(--ease);
+}
+.yon:not(.yon--quote) .yon__quote {
+  opacity: 0;
+  transform: translateY(-6vh) scale(0.96);
+  filter: blur(6px);
+  pointer-events: none;
+}
+.yon__kicker,
+.yon__eyebrow {
+  margin: 0 0 34px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.yon__q {
+  max-width: 1100px;
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(34px, 5.4vw, 84px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.yon__qline {
+  display: block;
+}
+.yon__qline + .yon__qline {
+  margin-top: 0.32em;
+}
+.yon__w {
+  opacity: clamp(0.13, calc(var(--q) - var(--i)), 1);
+  transition: opacity 0.25s linear;
+}
+.yon__w--g {
+  font-style: italic;
+  color: var(--logo-gold);
+}
+.yon__hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 239, 0.55);
+}
+.yon__hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 38px;
+  margin: 12px auto 0;
+  background: linear-gradient(var(--gold-2), transparent);
+  animation: yonHint 2s var(--ease) infinite;
+}
+@keyframes yonHint {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* 2. Pusula */
+.yon__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
+  height: 100%;
+}
+.yon__copy {
+  transition: opacity 1s var(--ease) 0.2s, transform 1.2s var(--ease) 0.2s;
+}
+.yon--quote .yon__copy {
+  opacity: 0;
+  transform: translateY(5vh);
+  transition-delay: 0s;
+}
+.yon__title {
+  max-width: 560px;
+  margin: 0 0 clamp(28px, 5vh, 56px);
+  font-family: var(--f-display);
+  font-size: clamp(30px, 3.3vw, 52px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.yon__title em {
+  color: var(--gold-2);
+}
+.yon__dirs {
+  display: grid;
+  max-width: 520px;
+  padding-top: clamp(22px, 4vh, 40px);
+  border-top: 1px solid var(--line-light);
+}
+.yon__dir {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+  pointer-events: none;
+}
+.yon__dir.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+  pointer-events: auto;
+}
+.yon__dn {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--logo-gold);
+}
+.yon__dn i {
+  font-style: normal;
+  color: rgba(248, 245, 239, 0.4);
+}
+.yon__dt {
+  margin: 0 0 14px;
+  font-family: var(--f-display);
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.yon__dd {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--muted-light);
+}
+.yon__dir--end .more {
+  margin-top: 12px;
+}
+
+/* Kadran */
+.yon__dial {
+  --R: min(19vw, 36vh);
+  position: relative;
+  justify-self: center;
+  width: calc(var(--R) * 2 + 80px);
+  aspect-ratio: 1;
+  transition: transform 1.4s var(--ease), opacity 1s var(--ease);
+}
+.yon--quote .yon__dial {
+  transform: scale(1.18);
+  opacity: 0.1;
+}
+.yon__lubber {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  translate: -50% 0;
+  border: 7px solid transparent;
+  border-top: 10px solid var(--logo-gold);
+  transition: opacity 0.8s var(--ease);
+}
+.yon--quote .yon__lubber {
+  opacity: 0;
+}
+.yon__rose {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 1.1s cubic-bezier(0.5, 0, 0.15, 1);
+}
+.yon__ring {
+  position: absolute;
+  inset: 40px;
+  border: 1px solid rgba(216, 196, 156, 0.28);
+  border-radius: 50%;
+}
+.yon__ring--in {
+  inset: calc(40px + var(--R) * 0.18);
+  border-style: dashed;
+  border-color: rgba(216, 196, 156, 0.12);
+}
+.yon__star {
+  width: calc(var(--R) * 1.5);
+  height: calc(var(--R) * 1.5);
+  color: var(--logo-gold);
+  filter: drop-shadow(0 0 30px rgba(184, 152, 78, 0.25));
+  transition: filter 1s var(--ease);
+}
+.yon--end .yon__star {
+  filter: drop-shadow(0 0 46px rgba(216, 196, 156, 0.55));
+}
+.yon__tick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  padding: 0;
+  border: 1px solid rgba(216, 196, 156, 0.3);
+  border-radius: 50%;
+  background: var(--night);
+  color: rgba(248, 245, 239, 0.6);
+  font-family: var(--f-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transform: rotate(var(--a)) translateY(calc(var(--R) * -1));
+  transition: background 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+.yon__tick span {
+  display: block;
+  rotate: calc(var(--a) * -1);
+  transition: transform 1.1s cubic-bezier(0.5, 0, 0.15, 1);
+}
+.yon__tick.is-past {
+  border-color: rgba(216, 196, 156, 0.6);
+  color: var(--gold-2);
+}
+.yon__tick.is-on {
+  background: var(--logo-gold);
+  border-color: var(--logo-gold);
+  color: var(--night);
+}
+.yon__tick:hover {
+  border-color: var(--gold-2);
+}
+.yon__tick:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 3px;
+}
+
+/* Tablet ve telefon: kadran üstte, metin altta */
+@media (max-width: 900px) {
+  .yon {
+    height: 560svh;
+  }
+  .yon__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 22px;
+    padding-top: 64px;
+  }
+  .yon__dial {
+    --R: min(32vw, 21svh);
+    order: -1;
+    width: calc(var(--R) * 2 + 56px);
+  }
+  .yon__ring {
+    inset: 28px;
+  }
+  .yon__ring--in {
+    inset: calc(28px + var(--R) * 0.18);
+  }
+  .yon__tick {
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    font-size: 11px;
+  }
+  .yon__copy {
+    text-align: center;
+  }
+  .yon__eyebrow {
+    margin-bottom: 14px;
+  }
+  .yon__title {
+    margin: 0 auto 18px;
+    font-size: clamp(22px, 5.6vw, 34px);
+  }
+  .yon__dirs {
+    margin: 0 auto;
+    padding-top: 18px;
+  }
+  .yon__dt {
+    margin-bottom: 8px;
+    font-size: clamp(22px, 6vw, 30px);
+  }
+  .yon__dd {
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .yon__q {
+    font-size: clamp(30px, 8.4vw, 48px);
+  }
+  .yon__kicker {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 900px) and (max-height: 640px) {
+  .yon__eyebrow,
+  .yon__dd {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yon__rose,
+  .yon__tick span,
+  .yon__quote,
+  .yon__dial {
+    transition-duration: 0.01s;
+  }
+  .yon__hint::after {
+    animation: none;
+  }
+}
+
+/* Yeni logo (Tarabya Yıldız): yazı bloğu daha geniş; header'da yükseklik buna göre */
+.header__logo .logo {
+  gap: 12px;
+}
+.header__logo .logo__star {
+  width: 40px;
+  height: 40px;
+}
+.header__logo .logo__type {
+  height: 34px;
+}
+@media (max-width: 960px) {
+  .header__logo .logo__star {
+    width: 32px;
+    height: 32px;
+  }
+  .header__logo .logo__type {
+    height: 27px;
+  }
+}
+@media (max-width: 420px) {
+  .header__logo .logo {
+    gap: 7px;
+  }
+  .header__logo .logo__star {
+    width: 26px;
+    height: 26px;
+  }
+  .header__logo .logo__type {
+    height: 22px;
+  }
+}
+@media (max-width: 360px) {
+  .header__logo .logo__star {
+    display: none;
+  }
+}
+/* Açılış perdesi: logo adı "Tarabya Yıldız" — dar ekranlara sığsın */
+.intro__name {
+  font-size: clamp(26px, 5vw, 58px);
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Yıldız Eğitim Kurumları",
+  "short_name": "Yıldız Eğitim",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0B1B34",
+  "theme_color": "#0B1B34",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
