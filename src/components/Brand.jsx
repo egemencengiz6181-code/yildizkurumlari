@@ -9,6 +9,8 @@ const KINDS = { egitim: 'e', kurs: 'k' }
 const PARTS = ['star', 'word', 'sub', 'tag', 'rules']
 /** Logoda bulunan parçalar (yeni Eğitim Kurumları logosunda slogan ve çizgi yok). */
 const partsOf = (kind) => PARTS.filter((p) => LOGO_ART[kind][p])
+/** Potrace çizimlerinde harf boşlukları (B, D, R, A…) ayrı alt yol; doğru görünmeleri için evenodd şart. */
+const FILL_RULE = { egitim: 'evenodd' }
 
 /** Layout'ta bir kez render edilir. */
 export function LogoDefs() {
@@ -16,7 +18,7 @@ export function LogoDefs() {
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
       <defs>
         {Object.entries(KINDS).map(([kind, k]) =>
-          partsOf(kind).map((p) => <path key={`${k}-${p}`} id={`y${k}-${p}`} d={LOGO_ART[kind][p].d} />),
+          partsOf(kind).map((p) => <path key={`${k}-${p}`} id={`y${k}-${p}`} d={LOGO_ART[kind][p].d} fillRule={FILL_RULE[kind]} />),
         )}
       </defs>
     </svg>

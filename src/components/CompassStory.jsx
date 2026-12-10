@@ -85,7 +85,7 @@ export default function CompassStory() {
 
         {/* 1. Cümle */}
         <div className="yon__quote" aria-hidden={phase !== 'quote'}>
-          <p className="yon__kicker">Hiç unutmadığımız bir cümle</p>
+          <p className="yon__kicker">Eğitim felsefemiz</p>
           <blockquote className="yon__q">
             {QUOTE.map((line, li) => (
               <span className="yon__qline" key={li}>
