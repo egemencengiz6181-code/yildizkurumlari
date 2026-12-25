@@ -7,6 +7,7 @@ import { BRAND, COURSE_IMG, COURSE_METHOD, COURSES, SCHOOL, STATS, TED, TESTIMON
 import { COURSE_JOURNEY } from '../data/courseFaq'
 import { COURSE_LIFE, COURSE_WEEK, LEVEL_PROGRAMS, TRIAL_CLUB } from '../data/catalogContent'
 import Img from './Img'
+import { trackLead } from '../tracking'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -591,6 +592,7 @@ export function EnrollForm({ defaultUnit = '' }) {
     ]
       .filter(Boolean)
       .join('\n')
+    trackLead({ kurum: f.get('unit'), phone: f.get('phone'), email: f.get('email') })
     window.open(`https://wa.me/${BRAND.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
     setSent(true)
   }
